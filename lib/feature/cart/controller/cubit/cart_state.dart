@@ -11,7 +11,6 @@ abstract class CartState with _$CartState {
     @Default([]) List<OrderItemModel> orderItems,
     @Default([]) List<CartItemModel> cartItems,
     String? errorMessage,
-   @Default(false) bool isEditCartMode,
   }) = _CartState;
   double get totalSum => cartItems.fold(0.0, (sum, item) => sum + item.orderItem.itemPrice * item.quantity);
 

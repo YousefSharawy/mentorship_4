@@ -8,7 +8,7 @@ class LocaleCubit extends Cubit<String> {
   final localization = FlutterLocalization.instance;
   void init() {
     localization.init(
-      mapLocales: [const MapLocale('en', AppLocale.EN), const MapLocale('ar', AppLocale.AR)],
+      mapLocales: [const MapLocale('en', AppLocale.en), const MapLocale('ar', AppLocale.ar)],
       initLanguageCode: 'en',
     );
     localization.onTranslatedLanguage = (locale) => emit(locale?.languageCode ?? 'en');

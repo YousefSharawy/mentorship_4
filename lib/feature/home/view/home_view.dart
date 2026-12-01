@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mentorship_4/core/greeting/get_greeting.dart';
 import 'package:mentorship_4/core/injection.dart';
 import 'package:mentorship_4/core/resources/color_manager.dart';
 import 'package:mentorship_4/core/resources/font_manager.dart';
@@ -46,7 +47,7 @@ class _HomeViewState extends State<HomeView> {
                       ),
                       children: [
                         TextSpan(
-                          text: "Good Afternoon!",
+                          text: getGreetingText(),
                           style: getBoldStyle(
                             color: ColorManager.primaryText,
                             fontSize: FontSize.s16,

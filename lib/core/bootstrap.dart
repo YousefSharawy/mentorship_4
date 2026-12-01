@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mentorship_4/core/cubit/locale_cubit.dart';
 import 'package:mentorship_4/core/routes.dart';

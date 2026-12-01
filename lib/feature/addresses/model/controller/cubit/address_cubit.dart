@@ -5,9 +5,10 @@ import 'package:mentorship_4/feature/addresses/model/address_model.dart';
 
 part 'address_state.dart';
 part 'address_cubit.freezed.dart';
+
 @injectable
 class AddressCubit extends Cubit<AddressState> {
-  AddressCubit() :  super(const AddressState());
+  AddressCubit() : super(const AddressState());
   void addAdress({
     required String address,
     required String street,
@@ -29,5 +30,9 @@ class AddressCubit extends Cubit<AddressState> {
         ],
       ),
     );
+  }
+
+  set selectAddress(String address) {
+    emit(state.copyWith(selectedAddress: address));
   }
 }

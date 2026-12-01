@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mentorship_4/core/resources/assets_manager.dart';
@@ -17,6 +17,7 @@ class HomeMainRowHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final addressCubit = context.read<AddressCubit>();
     return Row(
       children: [
         CustomIconButton(
@@ -27,25 +28,44 @@ class HomeMainRowHeader extends StatelessWidget {
           backgroundColor: ColorManager.gray,
         ),
         SizedBox(width: AppWidth.s18),
-        Column(
-          crossAxisAlignment: .start,
-          children: [
-            Text(
-              "DELIVER TO",
-              style: getBoldStyle(fontSize: FontSize.s12, color: ColorManager.primary, fontFamily: FontConstants.sen),
-            ),
-            PopupMenuButton<String>(
-              child: Row(children: [Text("Address"), SizedBox(width: 8), Icon(Icons.arrow_drop_down)]),
-              itemBuilder: (context) => context
-                  .read<AddressCubit>()
-                  .state
-                  .addresses
-                  .map((e) => PopupMenuItem(value: e.address, child: Text(e.address)))
-                  .toList(),
-            ),
-          ],
+        Expanded(
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(
+                "DELIVER TO",
+                style: getBoldStyle(fontSize: FontSize.s12, color: ColorManager.primary, fontFamily: FontConstants.sen),
+              ),
+                BlocBuilder<AddressCubit, AddressState>(
+                  builder: (context, state) {
+              if (addressCubit.state.addresses.isEmpty) {
+                return Text('Add new address first',overflow: .ellipsis,);
+              }
+                    return PopupMenuButton<String>(
+                      onSelected: (value) {
+                        addressCubit.selectAddress = value;
+                      },
+                      position: .under,
+                      color: ColorManager.lightGray,
+                      child: Row(
+                        children: [
+                          Text(addressCubit.state.selectedAddress ?? ''),
+                          SizedBox(width: 8),
+                          Icon(Icons.arrow_drop_down),
+                        ],
+                      ),
+                      itemBuilder: (context) => context
+                          .read<AddressCubit>()
+                          .state
+                          .addresses
+                          .map((e) => PopupMenuItem(value: e.address, child: Text(e.address)))
+                          .toList(),
+                    );
+                  },
+                ),
+            ],
+          ),
         ),
-        Spacer(),
         BlocBuilder<CartCubit, CartState>(
           builder: (context, state) {
             final count = context.read<CartCubit>().state.cartItems.length;
@@ -59,12 +79,13 @@ class HomeMainRowHeader extends StatelessWidget {
                   },
                   backgroundColor: ColorManager.black,
                 ),
-                Container(
-                width: AppWidth.s25,
-                height: AppHeight.s25,
-                  decoration: BoxDecoration(color: ColorManager.primary,shape: .circle),
-                  child: Center(child: Text('$count')),
-                ),
+                if (count != 0)
+                  Container(
+                    width: AppWidth.s25,
+                    height: AppHeight.s25,
+                    decoration: BoxDecoration(color: ColorManager.primary, shape: .circle),
+                    child: Center(child: Text('$count')),
+                  ),
               ],
             );
           },

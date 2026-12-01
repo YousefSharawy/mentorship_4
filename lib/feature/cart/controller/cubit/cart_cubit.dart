@@ -53,9 +53,7 @@ class CartCubit extends Cubit<CartState> {
     }
   }
 
-  void toggleEditCartMode() {
-    emit(state.copyWith(isEditCartMode: !state.isEditCartMode));
-  }
+  
 
   void deleteOrderItemFromCart(int itemIdToDelete) {
     emit(state.copyWith(cartItems: state.cartItems.where((item) => item.orderItem.itemID != itemIdToDelete).toList()));

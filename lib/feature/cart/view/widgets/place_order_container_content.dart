@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mentorship_4/core/widgets/custom_elevated_button.dart';
 import 'package:mentorship_4/core/widgets/custom_text_form_field.dart';
@@ -25,7 +25,7 @@ class _PlaceOrderContainerContentState extends State<PlaceOrderContainerContent>
   void initState() {
     super.initState();
     final address = context.read<AddressCubit>().state.addresses;
-    textEditingController = TextEditingController(text: address.isEmpty? '' : address.first.address);
+    textEditingController = TextEditingController(text: address.isEmpty ? '' : address.first.address);
   }
 
   @override
@@ -59,7 +59,7 @@ class _PlaceOrderContainerContentState extends State<PlaceOrderContainerContent>
                   });
                 },
                 child: Text(
-                  isEditing?'Done':"EDIT",
+                  isEditing ? 'Done' : "EDIT",
                   style: getRegularStyle(
                     fontSize: FontSize.s14,
                     fontFamily: FontConstants.sen,
@@ -70,10 +70,8 @@ class _PlaceOrderContainerContentState extends State<PlaceOrderContainerContent>
             ],
           ),
           SizedBox(height: AppHeight.s10),
-          CustomTextFormField(controller: textEditingController,
-          readOnly: !isEditing,
-          ),
-          
+          CustomTextFormField(controller: textEditingController, readOnly: !isEditing),
+
           SizedBox(height: AppHeight.s30),
           Row(
             children: [
@@ -96,7 +94,17 @@ class _PlaceOrderContainerContentState extends State<PlaceOrderContainerContent>
             ],
           ),
           SizedBox(height: AppHeight.s5),
-          CustomElevatedButton(title: "PLACE ORDER", onPress: widget.placeOrder, height: AppHeight.s60),
+          CustomElevatedButton(
+            title: "PLACE ORDER",
+            onPress: () {
+              if (widget.totalSum != 0) {
+                widget.placeOrder;
+              }
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Add items to cart first")));
+              return;
+            },
+            height: AppHeight.s60,
+          ),
         ],
       ),
     );

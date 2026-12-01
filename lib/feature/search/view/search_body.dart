@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mentorship_4/core/resources/color_manager.dart';
 import 'package:mentorship_4/core/resources/font_manager.dart';
 import 'package:mentorship_4/core/resources/spacing_values_manager.dart';
@@ -57,7 +57,12 @@ class SearchBody extends StatelessWidget {
           itemCount: 3,
           physics: NeverScrollableScrollPhysics(),
           itemBuilder: (_, index) {
-            return SuggestedRestrauntsRow(image: images[index], name: resturants[index].restaurantName);
+            return SuggestedRestrauntsRow(
+              image: images[index],
+              name: resturants[index].restaurantName,
+              id: resturants[index].restaurantID,
+              address: resturants[index].address,
+            );
           },
         ),
         Text(
@@ -69,7 +74,6 @@ class SearchBody extends StatelessWidget {
           ),
         ),
         SizedBox(height: AppHeight.s27),
-
         SizedBox(
           height: AppHeight.s145,
           child: ListView.builder(
@@ -77,9 +81,7 @@ class SearchBody extends StatelessWidget {
             shrinkWrap: true,
             itemCount: items.length,
             itemBuilder: (_, index) {
-              return PopularFastFoodContainer(
-                itemModel: items[index],
-              );
+              return PopularFastFoodContainer(itemModel: items[index]);
             },
           ),
         ),

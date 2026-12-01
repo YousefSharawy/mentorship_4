@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -12,8 +12,20 @@ import '../../../core/resources/font_manager.dart';
 import '../../../core/resources/typography_manager.dart';
 import '../../../core/widgets/custom_icon_button.dart';
 
-class CartView extends StatelessWidget {
+class CartView extends StatefulWidget {
   const CartView({super.key});
+
+  @override
+  State<CartView> createState() => _CartViewState();
+}
+
+class _CartViewState extends State<CartView> {
+  final ValueNotifier<bool> isEditCartMode = ValueNotifier<bool>(false);
+  @override
+  void dispose() {
+    isEditCartMode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +43,6 @@ class CartView extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          bool isEditMode = state.isEditCartMode;
           final cart = context.read<CartCubit>();
           return Column(
             children: [
@@ -59,37 +70,48 @@ class CartView extends StatelessWidget {
                             ),
                           ),
                           Spacer(),
-                          TextButton(
-                            onPressed: () {
-                              cart.toggleEditCartMode();
+                          ValueListenableBuilder<bool>(
+                            valueListenable: isEditCartMode,
+                            builder: (context, value, child) {
+                              return TextButton(
+                                onPressed: () {
+                                  isEditCartMode.value = !value;
+                                },
+                                child: Text(
+                                  value ? "Done" : "EDIT ITEMS",
+                                  style: getRegularStyle(
+                                    fontSize: FontSize.s14,
+                                    fontFamily: FontConstants.sen,
+                                    color: value ? ColorManager.success : ColorManager.primary,
+                                  ).copyWith(decoration: value ? TextDecoration.none : TextDecoration.underline),
+                                ),
+                              );
                             },
-                            child: Text(
-                              isEditMode ? "Done" : "EDIT ITEMS",
-                              style: getRegularStyle(
-                                fontSize: FontSize.s14,
-                                fontFamily: FontConstants.sen,
-                                color: isEditMode ? ColorManager.success : ColorManager.primary,
-                              ).copyWith(decoration: isEditMode ? TextDecoration.none : TextDecoration.underline),
-                            ),
                           ),
                         ],
                       ),
                       SizedBox(height: AppHeight.s35),
-                      Expanded(
-                        child: ListView.builder(
-                          padding: EdgeInsets.zero,
-                          shrinkWrap: true,
-                          itemBuilder: (_, index) {
-                            return CustomCartContainer(
-                              isEditMode: isEditMode,
-                              onDecrement: (quantity) => cart.updateQuantity(index, quantity),
-                              onIncrement: (quantity) => cart.updateQuantity(index, quantity),
-                              onCartItemDelete: () => cart.deleteOrderItemFromCart(state.cartItems[index].orderItem.itemID),
-                              cartItemModel: state.cartItems[index],
-                            );
-                          },
-                          itemCount: state.cartItems.length,
-                        ),
+                      ValueListenableBuilder(
+                        valueListenable: isEditCartMode,
+                        builder: (context, value, child) {
+                          return Expanded(
+                            child: ListView.builder(
+                              padding: EdgeInsets.zero,
+                              shrinkWrap: true,
+                              itemBuilder: (_, index) {
+                                return CustomCartContainer(
+                                  isEditMode: value,
+                                  onDecrement: (quantity) => cart.updateQuantity(index, quantity),
+                                  onIncrement: (quantity) => cart.updateQuantity(index, quantity),
+                                  onCartItemDelete: () =>
+                                      cart.deleteOrderItemFromCart(state.cartItems[index].orderItem.itemID),
+                                  cartItemModel: state.cartItems[index],
+                                );
+                              },
+                              itemCount: state.cartItems.length,
+                            ),
+                          );
+                        },
                       ),
                       SizedBox(height: AppHeight.s10),
                     ],

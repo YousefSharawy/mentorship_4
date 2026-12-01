@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CartState {
 
- int get count; AddToCartStatus get status; List<OrderItemModel> get orderItems; List<CartItemModel> get cartItems; String? get errorMessage; bool get isEditCartMode;
+ int get count; AddToCartStatus get status; List<OrderItemModel> get orderItems; List<CartItemModel> get cartItems; String? get errorMessage;
 /// Create a copy of CartState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $CartStateCopyWith<CartState> get copyWith => _$CartStateCopyWithImpl<CartState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CartState&&(identical(other.count, count) || other.count == count)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.orderItems, orderItems)&&const DeepCollectionEquality().equals(other.cartItems, cartItems)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.isEditCartMode, isEditCartMode) || other.isEditCartMode == isEditCartMode));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CartState&&(identical(other.count, count) || other.count == count)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.orderItems, orderItems)&&const DeepCollectionEquality().equals(other.cartItems, cartItems)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,count,status,const DeepCollectionEquality().hash(orderItems),const DeepCollectionEquality().hash(cartItems),errorMessage,isEditCartMode);
+int get hashCode => Object.hash(runtimeType,count,status,const DeepCollectionEquality().hash(orderItems),const DeepCollectionEquality().hash(cartItems),errorMessage);
 
 @override
 String toString() {
-  return 'CartState(count: $count, status: $status, orderItems: $orderItems, cartItems: $cartItems, errorMessage: $errorMessage, isEditCartMode: $isEditCartMode)';
+  return 'CartState(count: $count, status: $status, orderItems: $orderItems, cartItems: $cartItems, errorMessage: $errorMessage)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $CartStateCopyWith<$Res>  {
   factory $CartStateCopyWith(CartState value, $Res Function(CartState) _then) = _$CartStateCopyWithImpl;
 @useResult
 $Res call({
- int count, AddToCartStatus status, List<OrderItemModel> orderItems, List<CartItemModel> cartItems, String? errorMessage, bool isEditCartMode
+ int count, AddToCartStatus status, List<OrderItemModel> orderItems, List<CartItemModel> cartItems, String? errorMessage
 });
 
 
@@ -62,15 +62,14 @@ class _$CartStateCopyWithImpl<$Res>
 
 /// Create a copy of CartState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? count = null,Object? status = null,Object? orderItems = null,Object? cartItems = null,Object? errorMessage = freezed,Object? isEditCartMode = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? count = null,Object? status = null,Object? orderItems = null,Object? cartItems = null,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AddToCartStatus,orderItems: null == orderItems ? _self.orderItems : orderItems // ignore: cast_nullable_to_non_nullable
 as List<OrderItemModel>,cartItems: null == cartItems ? _self.cartItems : cartItems // ignore: cast_nullable_to_non_nullable
 as List<CartItemModel>,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,isEditCartMode: null == isEditCartMode ? _self.isEditCartMode : isEditCartMode // ignore: cast_nullable_to_non_nullable
-as bool,
+as String?,
   ));
 }
 
@@ -155,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int count,  AddToCartStatus status,  List<OrderItemModel> orderItems,  List<CartItemModel> cartItems,  String? errorMessage,  bool isEditCartMode)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int count,  AddToCartStatus status,  List<OrderItemModel> orderItems,  List<CartItemModel> cartItems,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CartState() when $default != null:
-return $default(_that.count,_that.status,_that.orderItems,_that.cartItems,_that.errorMessage,_that.isEditCartMode);case _:
+return $default(_that.count,_that.status,_that.orderItems,_that.cartItems,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -176,10 +175,10 @@ return $default(_that.count,_that.status,_that.orderItems,_that.cartItems,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int count,  AddToCartStatus status,  List<OrderItemModel> orderItems,  List<CartItemModel> cartItems,  String? errorMessage,  bool isEditCartMode)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int count,  AddToCartStatus status,  List<OrderItemModel> orderItems,  List<CartItemModel> cartItems,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _CartState():
-return $default(_that.count,_that.status,_that.orderItems,_that.cartItems,_that.errorMessage,_that.isEditCartMode);case _:
+return $default(_that.count,_that.status,_that.orderItems,_that.cartItems,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +195,10 @@ return $default(_that.count,_that.status,_that.orderItems,_that.cartItems,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int count,  AddToCartStatus status,  List<OrderItemModel> orderItems,  List<CartItemModel> cartItems,  String? errorMessage,  bool isEditCartMode)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int count,  AddToCartStatus status,  List<OrderItemModel> orderItems,  List<CartItemModel> cartItems,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _CartState() when $default != null:
-return $default(_that.count,_that.status,_that.orderItems,_that.cartItems,_that.errorMessage,_that.isEditCartMode);case _:
+return $default(_that.count,_that.status,_that.orderItems,_that.cartItems,_that.errorMessage);case _:
   return null;
 
 }
@@ -211,7 +210,7 @@ return $default(_that.count,_that.status,_that.orderItems,_that.cartItems,_that.
 
 
 class _CartState extends CartState {
-  const _CartState({this.count = 1, this.status = AddToCartStatus.initial, final  List<OrderItemModel> orderItems = const [], final  List<CartItemModel> cartItems = const [], this.errorMessage, this.isEditCartMode = false}): _orderItems = orderItems,_cartItems = cartItems,super._();
+  const _CartState({this.count = 1, this.status = AddToCartStatus.initial, final  List<OrderItemModel> orderItems = const [], final  List<CartItemModel> cartItems = const [], this.errorMessage}): _orderItems = orderItems,_cartItems = cartItems,super._();
   
 
 @override@JsonKey() final  int count;
@@ -231,7 +230,6 @@ class _CartState extends CartState {
 }
 
 @override final  String? errorMessage;
-@override@JsonKey() final  bool isEditCartMode;
 
 /// Create a copy of CartState
 /// with the given fields replaced by the non-null parameter values.
@@ -243,16 +241,16 @@ _$CartStateCopyWith<_CartState> get copyWith => __$CartStateCopyWithImpl<_CartSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CartState&&(identical(other.count, count) || other.count == count)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._orderItems, _orderItems)&&const DeepCollectionEquality().equals(other._cartItems, _cartItems)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.isEditCartMode, isEditCartMode) || other.isEditCartMode == isEditCartMode));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CartState&&(identical(other.count, count) || other.count == count)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._orderItems, _orderItems)&&const DeepCollectionEquality().equals(other._cartItems, _cartItems)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,count,status,const DeepCollectionEquality().hash(_orderItems),const DeepCollectionEquality().hash(_cartItems),errorMessage,isEditCartMode);
+int get hashCode => Object.hash(runtimeType,count,status,const DeepCollectionEquality().hash(_orderItems),const DeepCollectionEquality().hash(_cartItems),errorMessage);
 
 @override
 String toString() {
-  return 'CartState(count: $count, status: $status, orderItems: $orderItems, cartItems: $cartItems, errorMessage: $errorMessage, isEditCartMode: $isEditCartMode)';
+  return 'CartState(count: $count, status: $status, orderItems: $orderItems, cartItems: $cartItems, errorMessage: $errorMessage)';
 }
 
 
@@ -263,7 +261,7 @@ abstract mixin class _$CartStateCopyWith<$Res> implements $CartStateCopyWith<$Re
   factory _$CartStateCopyWith(_CartState value, $Res Function(_CartState) _then) = __$CartStateCopyWithImpl;
 @override @useResult
 $Res call({
- int count, AddToCartStatus status, List<OrderItemModel> orderItems, List<CartItemModel> cartItems, String? errorMessage, bool isEditCartMode
+ int count, AddToCartStatus status, List<OrderItemModel> orderItems, List<CartItemModel> cartItems, String? errorMessage
 });
 
 
@@ -280,15 +278,14 @@ class __$CartStateCopyWithImpl<$Res>
 
 /// Create a copy of CartState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? count = null,Object? status = null,Object? orderItems = null,Object? cartItems = null,Object? errorMessage = freezed,Object? isEditCartMode = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? count = null,Object? status = null,Object? orderItems = null,Object? cartItems = null,Object? errorMessage = freezed,}) {
   return _then(_CartState(
 count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AddToCartStatus,orderItems: null == orderItems ? _self._orderItems : orderItems // ignore: cast_nullable_to_non_nullable
 as List<OrderItemModel>,cartItems: null == cartItems ? _self._cartItems : cartItems // ignore: cast_nullable_to_non_nullable
 as List<CartItemModel>,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,isEditCartMode: null == isEditCartMode ? _self.isEditCartMode : isEditCartMode // ignore: cast_nullable_to_non_nullable
-as bool,
+as String?,
   ));
 }
 

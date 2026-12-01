@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AddressState {
 
- List<AddressModel> get addresses;
+ List<AddressModel> get addresses; String? get selectedAddress;
 /// Create a copy of AddressState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $AddressStateCopyWith<AddressState> get copyWith => _$AddressStateCopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddressState&&const DeepCollectionEquality().equals(other.addresses, addresses));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddressState&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.selectedAddress, selectedAddress) || other.selectedAddress == selectedAddress));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(addresses));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(addresses),selectedAddress);
 
 @override
 String toString() {
-  return 'AddressState(addresses: $addresses)';
+  return 'AddressState(addresses: $addresses, selectedAddress: $selectedAddress)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $AddressStateCopyWith<$Res>  {
   factory $AddressStateCopyWith(AddressState value, $Res Function(AddressState) _then) = _$AddressStateCopyWithImpl;
 @useResult
 $Res call({
- List<AddressModel> addresses
+ List<AddressModel> addresses, String? selectedAddress
 });
 
 
@@ -62,10 +62,11 @@ class _$AddressStateCopyWithImpl<$Res>
 
 /// Create a copy of AddressState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? addresses = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? addresses = null,Object? selectedAddress = freezed,}) {
   return _then(_self.copyWith(
 addresses: null == addresses ? _self.addresses : addresses // ignore: cast_nullable_to_non_nullable
-as List<AddressModel>,
+as List<AddressModel>,selectedAddress: freezed == selectedAddress ? _self.selectedAddress : selectedAddress // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -150,10 +151,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<AddressModel> addresses)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<AddressModel> addresses,  String? selectedAddress)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AddressState() when $default != null:
-return $default(_that.addresses);case _:
+return $default(_that.addresses,_that.selectedAddress);case _:
   return orElse();
 
 }
@@ -171,10 +172,10 @@ return $default(_that.addresses);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<AddressModel> addresses)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<AddressModel> addresses,  String? selectedAddress)  $default,) {final _that = this;
 switch (_that) {
 case _AddressState():
-return $default(_that.addresses);case _:
+return $default(_that.addresses,_that.selectedAddress);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -191,10 +192,10 @@ return $default(_that.addresses);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<AddressModel> addresses)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<AddressModel> addresses,  String? selectedAddress)?  $default,) {final _that = this;
 switch (_that) {
 case _AddressState() when $default != null:
-return $default(_that.addresses);case _:
+return $default(_that.addresses,_that.selectedAddress);case _:
   return null;
 
 }
@@ -206,7 +207,7 @@ return $default(_that.addresses);case _:
 
 
 class _AddressState implements AddressState {
-  const _AddressState({final  List<AddressModel> addresses = const []}): _addresses = addresses;
+  const _AddressState({final  List<AddressModel> addresses = const [], this.selectedAddress = ''}): _addresses = addresses;
   
 
  final  List<AddressModel> _addresses;
@@ -216,6 +217,7 @@ class _AddressState implements AddressState {
   return EqualUnmodifiableListView(_addresses);
 }
 
+@override@JsonKey() final  String? selectedAddress;
 
 /// Create a copy of AddressState
 /// with the given fields replaced by the non-null parameter values.
@@ -227,16 +229,16 @@ _$AddressStateCopyWith<_AddressState> get copyWith => __$AddressStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddressState&&const DeepCollectionEquality().equals(other._addresses, _addresses));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddressState&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.selectedAddress, selectedAddress) || other.selectedAddress == selectedAddress));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_addresses));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_addresses),selectedAddress);
 
 @override
 String toString() {
-  return 'AddressState(addresses: $addresses)';
+  return 'AddressState(addresses: $addresses, selectedAddress: $selectedAddress)';
 }
 
 
@@ -247,7 +249,7 @@ abstract mixin class _$AddressStateCopyWith<$Res> implements $AddressStateCopyWi
   factory _$AddressStateCopyWith(_AddressState value, $Res Function(_AddressState) _then) = __$AddressStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<AddressModel> addresses
+ List<AddressModel> addresses, String? selectedAddress
 });
 
 
@@ -264,10 +266,11 @@ class __$AddressStateCopyWithImpl<$Res>
 
 /// Create a copy of AddressState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? addresses = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? addresses = null,Object? selectedAddress = freezed,}) {
   return _then(_AddressState(
 addresses: null == addresses ? _self._addresses : addresses // ignore: cast_nullable_to_non_nullable
-as List<AddressModel>,
+as List<AddressModel>,selectedAddress: freezed == selectedAddress ? _self.selectedAddress : selectedAddress // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
